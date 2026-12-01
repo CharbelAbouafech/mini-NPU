@@ -49,3 +49,8 @@
 &axi_gpio_1 {
 	compatible = "generic-uio";
 };
+
+/* Mini-NPU registers (0x40000000) and its interrupt (IRQ_F2P bit 2) for the user-space driver */
+&mini_npu_top_0 {
+	compatible = "generic-uio";
+};
