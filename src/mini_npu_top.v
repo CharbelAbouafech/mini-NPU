@@ -16,11 +16,7 @@
 // SOFT_RESET resets everything except the registers, so the settings are kept.
 
 module mini_npu_top (
-    (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 clk CLK" *)
-    (* X_INTERFACE_PARAMETER = "ASSOCIATED_BUSIF s_axi:s_axis:m_axis, ASSOCIATED_RESET rst_n" *)
     input  wire        clk,
-    (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 rst_n RST" *)
-    (* X_INTERFACE_PARAMETER = "POLARITY ACTIVE_LOW" *)
     input  wire        rst_n,
 
     input  wire [5:0]  s_axi_awaddr,
@@ -53,8 +49,6 @@ module mini_npu_top (
     input  wire        m_axis_tready,
     output wire        m_axis_tlast,
 
-    (* X_INTERFACE_INFO = "xilinx.com:signal:interrupt:1.0 irq INTERRUPT" *)
-    (* X_INTERFACE_PARAMETER = "SENSITIVITY LEVEL_HIGH" *)
     output wire        irq
 );
 
