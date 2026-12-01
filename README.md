@@ -27,7 +27,7 @@ _TODO: rebuild the Vivado project, run the simulations, build PetaLinux, run on 
 |---|---|
 | `src/` | RTL and constraints |
 | `sim/` | Testbenches and test vectors |
-| `scripts/` | `create.tcl`, `simulate.tcl`, block design Tcl |
+| `scripts/` | `create.tcl`, block design Tcl, simulation / verification / synthesis scripts |
 | `sw/baremetal/` | Vitis smoke tests |
 | `sw/linux/` | Main Linux application and ARM-only baseline |
 | `linux/` | PetaLinux configuration |

@@ -8,7 +8,7 @@ proj/
 webtalk*.html
 usage_statistics_webtalk.html
 
-test_results.txt
+results_tb_*.txt
 
 *.out
 *.vcd
@@ -16,7 +16,6 @@ test_results.txt
 __pycache__/
 *.pyc
 
-.DS_Store
 Thumbs.db
 
 # Vitis workspace: only each project's src/ folder is tracked
