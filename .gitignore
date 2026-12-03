@@ -28,6 +28,8 @@ Thumbs.db
 # Linux programs: compiled ARM binaries are rebuilt from the .c files
 /sw/linux/loopback/dma_loopback
 /sw/linux/npu_test/npu_test
+/sw/linux/mnist/mnist_npu
+/sw/linux/mnist/mnist_test.bin
 
 # PetaLinux: only project-spec/ (configs, meta-user) is tracked
 /linux/*/build/
