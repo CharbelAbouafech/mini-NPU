@@ -81,11 +81,13 @@ The DMA buffer is uncached, so writing to it is slow. All the jobs of a layer us
 
 scripts/create.tcl creates the Vivado project for the Zybo Z7-10, adds the RTL and the testbenches, and rebuilds the block design from scripts/bd.tcl. bd.tcl was exported from Vivado with write_bd_tcl.
 
+scripts/simulate.tcl opens the project and runs the testbenches. It runs in the Vivado Tcl console from the repo folder. source scripts/simulate.tcl runs tb_mini_npu_top, set argv tb_npu_ppu first runs one testbench, and set argv all first runs all of them. Each testbench writes PASS or FAIL to results_<tb>.txt, and the script copies these files to sim/ and prints them.
+
 ## Verification and Results
 
 The design was checked at four levels.
 
-1. RTL: every module has a self-checking testbench in sim/, and tb_mini_npu_top checks the whole mini-NPU through its AXI ports. All 10 testbenches pass. They include random tests, and each of the 35 added bugs is caught by at least one testbench.
+1. RTL: every module has a self-checking testbench in sim/, and tb_mini_npu_top checks the whole mini-NPU through its AXI ports. All 10 testbenches pass. They include random tests. To check the testbenches themselves, 35 copies of the RTL were made with one bug added on purpose in each, and every bug was caught by at least one testbench.
 2. Golden model: the INT8 model in quantize.py gets 96.94 % and agrees with the float model on 99.75 % of the test images.
 3. Python and hardware together: one real job exported by quantize.py was run through the RTL in simulation, and all 64 results matched the golden model.
 4. Board: npu_test passed with all 64 results matching. mnist_npu passed on all 10000 test images, with every output of every layer matching the golden model on both the mini-NPU and the ARM.
@@ -108,7 +110,7 @@ The design meets timing at 100 MHz with a worst negative slack of +1.07 ns. The 
 
 <!-- Add the timing and utilization summary here -->
 
-<!-- Add the testbench results (simulation summary) here -->
+<!-- Add the testbench results (simulate.tcl with set argv all) here -->
 
 <!-- Add the quantize.py output here -->
 
@@ -161,7 +163,7 @@ The Python scripts need a virtual environment with PyTorch in python/venv. train
 |---|---|
 | src/ | Mini-NPU RTL |
 | sim/ | Testbenches |
-| scripts/ | Vivado project, block design, simulation and synthesis scripts |
+| scripts/ | Vivado project, block design and simulation scripts |
 | python/ | Model, training, quantization and golden model |
 | sw/ | Board programs (mnist and npu_test) |
 | petalinux/ | PetaLinux device tree changes |
