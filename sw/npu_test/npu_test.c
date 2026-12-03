@@ -8,7 +8,7 @@
 //   4. wait for the NPU interrupt (blocking read on its /dev/uioN), then for the DMA
 //   5. compare all 64 results with the golden model, check the flags and the TLAST position
 //
-// Build (in the VM): see README.md.   Run (on the board):  sudo ./npu_test [folder with the .mem files]
+// Build: see README.md.   Run (on the board):  sudo ./npu_test [folder with the .mem files]
 
 #include <stdio.h>
 #include <stdint.h>

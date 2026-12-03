@@ -102,7 +102,7 @@ print(f"float accuracy {acc_float:.2f} %   int8 accuracy {acc_int8:.2f} %   "
 print(f"int8 and float agree on {(pred_int8 == pred_float).mean() * 100:.2f} % of images")
 
 
-# finally, we export one NPU job so the testbench can run real MNIST data.
+# finally, we export one NPU job so the board test (sw/npu_test/) can run real MNIST data.
 # pack 4 int8 values into one 32-bit beat. byte j = lane j.
 def pack(vals):
     return sum((int(v) & 0xFF) << (8 * j) for j, v in enumerate(vals))
@@ -157,7 +157,7 @@ print("beats in:", len(stream), "(expected", 196 * (4 + NB), ")  beats out:", le
       " TLAST count in/out:", sum(t for t, _ in stream), sum(t for t, _ in expect))
 
 # last, we save everything as .mem files. one beat per line, 9 hex digits = {tlast, 32-bit data}.
-MEM = HERE.parent / "sim" / "mem"
+MEM = HERE.parent / "sw" / "npu_test"
 MEM.mkdir(exist_ok=True)
 with open(MEM / "fc1_job0_in.mem", "w") as f:                          # input stream
     for t, w in stream:
@@ -169,10 +169,11 @@ with open(MEM / "fc1_job0_cfg.mem", "w") as f:                         # registe
     for v in [NB, 784 // 4, M["fc1"], S["fc1"], *B_q["fc1"][:4], 1]:   # B, KB, M, S, BIAS0..3, RELU
         f.write(f"{int(v) & 0xFFFFFFFF:08x}\n")
 print("wrote", MEM)
-# now, we export the whole network for the C app on the board (sw/linux/mnist/).
+
+# now, we export the whole network for the C app on the board (sw/mnist/).
 # npu_params.h: int8 weights, int32 biases, M and S for each layer (small, compiled into the app).
 # mnist_test.bin: the 10000 int8 test images, their labels and the golden outputs of every layer.
-APP = HERE.parent / "sw" / "linux" / "mnist"
+APP = HERE.parent / "sw" / "mnist"
 APP.mkdir(exist_ok=True)
 
 def c_array(ctype, name, arr):

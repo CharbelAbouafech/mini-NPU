@@ -18,18 +18,11 @@ __pycache__/
 
 Thumbs.db
 
-# Vitis workspace: only each project's src/ folder is tracked
-# (platform, BSP, .metadata, Debug/ are regenerated from the .xsa)
-/sw/baremetal/vitis/*
-!/sw/baremetal/vitis/*/
-/sw/baremetal/vitis/*/*
-!/sw/baremetal/vitis/*/src/
-
-# Linux programs: compiled ARM binaries are rebuilt from the .c files
-/sw/linux/loopback/dma_loopback
-/sw/linux/npu_test/npu_test
-/sw/linux/mnist/mnist_npu
-/sw/linux/mnist/mnist_test.bin
+# Board programs: compiled ARM binaries and the test data are rebuilt from the sources
+# (ready-to-run copies are in prebuilt/)
+/sw/npu_test/npu_test
+/sw/mnist/mnist_npu
+/sw/mnist/mnist_test.bin
 
 # PetaLinux: only project-spec/ (configs, meta-user) is tracked
 /linux/*/build/
@@ -45,10 +38,10 @@ venv/
 /python/data/
 *.ipynb_checkpoints/
 
-# Hardware exports (copies for the demo go in release/)
+# Hardware exports (the demo copies are in prebuilt/)
 *.xsa
 *.bit
-!/release/**
+!/prebuilt/**
 
 # Editors
 .vscode/
