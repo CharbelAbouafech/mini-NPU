@@ -59,7 +59,7 @@ For each K-block, the input stream has 4 weight beats followed by one beat per i
 
 The block design has the Zynq processing system, an AXI DMA, the mini-NPU, two AXI GPIOs and an interrupt concat block, all at 100 MHz. The ARM reaches the mini-NPU registers through GP0, the DMA reads and writes DDR through HP0, and the mini-NPU interrupt goes to IRQ_F2P bit 2.
 
-PetaLinux 2023.1 runs on the ARM. The device tree changes are in linux/project-spec/meta-user/recipes-bsp/device-tree/files/system-user.dtsi. They make the mini-NPU, the DMA and the GPIOs available to programs as /dev/uioN devices, and they reserve 16 MB of DDR at 0x3F000000 for the DMA buffers so Linux never uses that memory.
+PetaLinux 2023.1 runs on the ARM. The device tree changes are in petalinux/project-spec/meta-user/recipes-bsp/device-tree/files/system-user.dtsi. They make the mini-NPU, the DMA and the GPIOs available to programs as /dev/uioN devices, and they reserve 16 MB of DDR at 0x3F000000 for the DMA buffers so Linux never uses that memory.
 
 ## Quantization and Golden Model
 
@@ -151,7 +151,7 @@ petalinux-build
 petalinux-package --boot --fsbl --fpga --u-boot --force
 ```
 
-Before petalinux-build, the project-spec/meta-user folder from linux/ has to be copied into the new project. The boot files end up in images/linux/.
+Before petalinux-build, the project-spec/meta-user folder from petalinux/ has to be copied into the new project. The boot files end up in images/linux/.
 
 The Python scripts need a virtual environment with PyTorch in python/venv. train.py trains the model and quantize.py makes the INT8 model and all the board files.
 
@@ -164,7 +164,7 @@ The Python scripts need a virtual environment with PyTorch in python/venv. train
 | scripts/ | Vivado project, block design, simulation and synthesis scripts |
 | python/ | Model, training, quantization and golden model |
 | sw/ | Board programs (mnist and npu_test) |
-| linux/ | PetaLinux device tree changes |
+| petalinux/ | PetaLinux device tree changes |
 | prebuilt/ | SD card files, bitstream and .xsa |
 
 ## Known Issues or Limitations

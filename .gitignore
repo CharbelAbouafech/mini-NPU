@@ -25,12 +25,12 @@ Thumbs.db
 /sw/mnist/mnist_test.bin
 
 # PetaLinux: only project-spec/ (configs, meta-user) is tracked
-/linux/*/build/
-/linux/*/images/
-/linux/*/components/
-/linux/*/.petalinux/
-/linux/*/project-spec/hw-description/
-/linux/*/project-spec/configs/*.old
+/petalinux/*/build/
+/petalinux/*/images/
+/petalinux/*/components/
+/petalinux/*/.petalinux/
+/petalinux/*/project-spec/hw-description/
+/petalinux/*/project-spec/configs/*.old
 
 # Python
 venv/
