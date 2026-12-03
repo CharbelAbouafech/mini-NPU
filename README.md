@@ -61,6 +61,14 @@ The block design has the Zynq processing system, an AXI DMA, the mini-NPU, two A
 
 PetaLinux 2023.1 runs on the ARM. The device tree changes are in petalinux/system-user.dtsi. They make the mini-NPU, the DMA and the GPIOs available to programs as /dev/uioN devices, and they reserve 16 MB of DDR at 0x3F000000 for the DMA buffers so Linux never uses that memory.
 
+## DMA Loopback Test
+
+Before the mini-NPU was added, the DMA path was tested on its own. The first block design had an AXI4-Stream Data FIFO in the place where the mini-NPU is now, so the DMA sent data from DDR through the FIFO and straight back to DDR (MM2S -> FIFO -> S2MM).
+
+A bare-metal program in Vitis filled a buffer with a pattern, flushed the cache, started the receive channel and then the send channel, and compared the data that came back. It also printed the transfer speed and showed PASS or FAIL on the LEDs.
+
+The same test was then done from PetaLinux. The DMA registers and the 16 MB reserved buffer were opened as /dev/uioN devices, and 1 MB was sent through the FIFO and back. All the data matched, at 399 MB/s. This checked the DMA, the reserved memory and the device tree before the FIFO was replaced by the mini-NPU, and the same DMA code was used in the board programs.
+
 ## Quantization and Golden Model
 
 The model is in python/model.py and was trained with python/train.py for 5 epochs. The float model gets 96.88 %.
@@ -81,7 +89,15 @@ The DMA buffer is uncached, so writing to it is slow. All the jobs of a layer us
 
 scripts/create.tcl creates the Vivado project for the Zybo Z7-10, adds the RTL and the testbenches, and rebuilds the block design from scripts/bd.tcl. bd.tcl was exported from Vivado with write_bd_tcl.
 
-scripts/simulate.tcl opens the project and runs the testbenches. It runs in the Vivado Tcl console from the repo folder. source scripts/simulate.tcl runs tb_mini_npu_top, set argv tb_npu_ppu first runs one testbench, and set argv all first runs all of them. Each testbench writes PASS or FAIL to results_<tb>.txt, and the script copies these files to sim/ and prints them.
+scripts/simulate.tcl opens the project and runs the testbenches. It runs in the Vivado Tcl console from the repo folder:
+
+```
+source scripts/simulate.tcl                          (runs tb_mini_npu_top)
+set argv tb_npu_ppu; source scripts/simulate.tcl     (runs one testbench)
+set argv all; source scripts/simulate.tcl            (runs all 10)
+```
+
+Each testbench writes PASS or FAIL to results_<tb>.txt, and the script copies these files to sim/ and prints them.
 
 ## Verification and Results
 
@@ -136,13 +152,19 @@ sudo ./mnist_npu
 
 The program prints the accuracy, the number of outputs that do not match the golden model (0 for every layer), the times and the speedup, and ends with PASS. The option -i waits for the mini-NPU interrupt instead of reading the STATUS register, -f runs the first version, and -n 640 uses fewer images.
 
-The single-job test runs the same way from the npu_test folder with sudo ./npu_test.
+The single-job test runs the same way from the npu_test folder:
+
+```
+sudo cp -r /run/media/mmcblk0p1/npu_test /tmp/ && sudo chown -R $USER /tmp/npu_test && cd /tmp/npu_test
+chmod +x npu_test
+sudo ./npu_test
+```
 
 Run sudo poweroff before turning the board off.
 
 ## Rebuilding from the Sources
 
-The Vivado project is created with vivado -mode batch -source scripts/create.tcl. After opening proj/mini_npu.xpr, Generate Bitstream and then File > Export > Export Hardware with the bitstream included give the .xsa.
+The Vivado project needs Vivado 2023.1 and the Digilent board files for the Zybo Z7-10. It is created from the repo folder with vivado -mode batch -source scripts/create.tcl. After opening proj/mini_npu.xpr, Generate Bitstream and then File > Export > Export Hardware with the bitstream included give the .xsa.
 
 The Linux image is built in an Ubuntu VM with PetaLinux 2023.1:
 
@@ -155,7 +177,7 @@ petalinux-package --boot --fsbl --fpga --u-boot --force
 
 Before petalinux-build, petalinux/system-user.dtsi goes into project-spec/meta-user/recipes-bsp/device-tree/files/ in the new project. The boot files end up in images/linux/.
 
-The Python scripts need a virtual environment with PyTorch in python/venv. train.py trains the model and quantize.py makes the INT8 model and all the board files.
+The Python scripts need a virtual environment in python/venv with PyTorch, torchvision and NumPy. train.py downloads MNIST into python/data/ and trains the model, and quantize.py makes the INT8 model and all the board files.
 
 ## Repository Layout
 

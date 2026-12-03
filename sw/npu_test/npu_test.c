@@ -39,7 +39,7 @@
 #define ST_IN_ERR    (1u << 3)
 #define ST_CFG_ERR   (1u << 4)
 
-// AXI DMA registers (simple mode, same as the loopback test)
+// AXI DMA registers
 #define MM2S_DMACR   0x00
 #define MM2S_DMASR   0x04
 #define MM2S_SA      0x18
