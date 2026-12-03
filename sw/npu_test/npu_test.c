@@ -8,7 +8,7 @@
 //   4. wait for the NPU interrupt (blocking read on its /dev/uioN), then for the DMA
 //   5. compare all 64 results with the golden model, check the flags and the TLAST position
 //
-// Build: see README.md.   Run (on the board):  sudo ./npu_test [folder with the .mem files]
+// Build: see the main README.   Run (on the board):  sudo ./npu_test [folder with the .mem files]
 
 #include <stdio.h>
 #include <stdint.h>
@@ -20,7 +20,7 @@
 #include <unistd.h>
 #include <sys/mman.h>
 
-// mini-NPU registers (byte offsets, see src/README.md)
+// mini-NPU registers (byte offsets, see the register map in the main README)
 #define NPU_CTRL     0x00   // [0] START [1] ACC_CLEAR [2] ACC_LAST [3] RELU_EN [4] SOFT_RESET
 #define NPU_STATUS   0x04   // [0] BUSY [1] DONE (w1c) [2] OVERFLOW [3] IN_ERR (w1c) [4] CFG_ERR (w1c) [14:8] OUT_COUNT
 #define NPU_DIM_B    0x08
