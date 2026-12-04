@@ -3,7 +3,7 @@
 // It runs the same job that was checked bit-exact in simulation:
 //   1. find the mini-NPU, the AXI DMA and the DMA buffer in /sys/class/uio (by name, not number)
 //   2. load the input stream, the register values and the expected results from the .mem files
-//      written by python/quantize.py (fc1_job0_in.mem, fc1_job0_cfg.mem, fc1_job0_out.mem)
+//      written by python/mlp_quantize.py (fc1_job0_in.mem, fc1_job0_cfg.mem, fc1_job0_out.mem)
 //   3. program the NPU registers and START, then let the DMA send the stream and receive the results
 //   4. wait for the NPU interrupt (blocking read on its /dev/uioN), then for the DMA
 //   5. compare all 64 results with the golden model, check the flags and the TLAST position
@@ -129,7 +129,7 @@ int main(int argc, char **argv)
     static uint64_t in[MAX_IN], out[MAX_OUT], cfg[N_CFG];
     int fails = 0;
 
-    // ---------- 1. test data from python/quantize.py ----------
+    // ---------- 1. test data from python/mlp_quantize.py ----------
     int n_in  = read_mem(dir, "fc1_job0_in.mem",  in,  MAX_IN);
     int n_out = read_mem(dir, "fc1_job0_out.mem", out, MAX_OUT);
     int n_cfg = read_mem(dir, "fc1_job0_cfg.mem", cfg, N_CFG);

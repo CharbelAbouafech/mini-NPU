@@ -21,8 +21,10 @@ Thumbs.db
 # Board programs: compiled ARM binaries and the test data are rebuilt from the sources
 # (ready-to-run copies are in prebuilt/)
 /sw/npu_test/npu_test
-/sw/mnist/mnist_npu
-/sw/mnist/mnist_test.bin
+/sw/mlp/mlp_npu
+/sw/mlp/mlp_test.bin
+/sw/cnn/cnn_npu
+/sw/cnn/cnn_test.bin
 
 # Python
 venv/

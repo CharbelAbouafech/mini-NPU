@@ -4,7 +4,7 @@ from torch.utils.data import DataLoader
 from torchvision import datasets, transforms
 from pathlib import Path
 
-from model import MLP                          # your model from model.py
+from mlp_model import MLP                      # your model from mlp_model.py
 
 DATA_DIR = Path(__file__).parent / "data"
 
