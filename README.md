@@ -63,7 +63,7 @@ PetaLinux 2023.1 runs on the ARM. The device tree changes are in petalinux/syste
 
 ## Why? (Design Decisions)
 
-**A 4x4 systolic array.** It is small enough to fit in the Zybo Z7-10 next to the DMA and the interconnects (the whole design uses 33 % of the LUTs and 8 of the 80 DSPs) and to verify completely, but still does 16 multiply-adds per clock. A systolic array only passes data between neighboring PEs, so the wires stay short and it meets timing at 100 MHz.
+**A 4x4 systolic array.** It is small enough to fit in the Zybo Z7-10 next to the DMA and the interconnects (the whole design uses 35 % of the LUTs and 8 of the 80 DSPs) and to verify completely, but still does 16 multiply-adds per clock. A systolic array only passes data between neighboring PEs, so the wires stay short and it meets timing at 100 MHz.
 
 **Weight stationary.** The 4x4 weights are loaded once per K-block and then used for up to 64 input vectors, so most of the stream is input data and not weights. In the MLP's first layer one job sends 784 weight beats and 12544 input beats.
 
@@ -207,13 +207,23 @@ The CNN uses 425483 mini-NPU jobs. Most of them are convolution jobs with only 3
 
 Comparing the two networks: the MLP gives the bigger speedup (4.98x, large jobs) and the CNN gives the better accuracy (98.39 %), and both run on the same hardware.
 
-The design meets timing at 100 MHz with a worst negative slack of +1.07 ns. The whole design uses 5793 LUTs (33 %), 5629 flip-flops, 5 block RAMs and 8 DSPs. The mini-NPU alone uses 3048 LUTs, 1888 flip-flops, 2 block RAMs and 8 DSPs.
+The design meets timing at 100 MHz with a worst negative slack of +1.07 ns. The whole design uses 6200 of the 17600 LUTs (35 %), 5809 flip-flops, 5 of the 60 block RAMs and 8 of the 80 DSPs. The mini-NPU alone uses 3060 LUTs, 1888 flip-flops, 2 block RAMs and 8 DSPs. The next biggest block is the AXI DMA, with 1726 LUTs.
 
 ### Screenshots
 
-<!-- Add the block design screenshot here -->
+The block design in Vivado:
 
-<!-- Add the timing and utilization summary here -->
+![Block design](images/block_design.png)
+
+Timing and utilization of the implemented design:
+
+![Design timing summary](images/timing_summary.png)
+
+![Utilization by block](images/utilization.png)
+
+The output of tb_mini_npu_top in the Vivado Tcl console:
+
+![tb_mini_npu_top results](images/tb_mini_npu_top.png)
 
 <!-- Add the testbench results (simulate.tcl with set argv all) here -->
 
@@ -328,6 +338,7 @@ The Python scripts need a virtual environment in python/venv with PyTorch, torch
 | sw/ | Board programs (mlp, cnn and npu_test) and the shared hardware code (common/npu.h) |
 | petalinux/ | PetaLinux device tree |
 | prebuilt/ | SD card files, bitstream and .xsa |
+| images/ | Screenshots used in this README |
 
 ## Known Issues or Limitations
 
